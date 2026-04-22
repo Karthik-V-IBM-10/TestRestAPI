@@ -1,0 +1,346 @@
+---
+swagger: "2.0"
+info:
+  version: "1.0"
+  title: "complexRESTAPI"
+host: "awsusdadarnd.int-aws-us.webmethods.io"
+basePath: "/integration/restv2/development/fla83b78f5a9c79e7b259715/complexRESTAPI"
+schemes:
+- "https"
+consumes:
+- "application/json"
+produces:
+- "application/json"
+paths:
+  /transformPipelineAllAssets:
+    get:
+      operationId: "transformPipelineAllAssets_GET_1"
+      parameters: []
+      security:
+      - _basicAuth: []
+      responses:
+        "200":
+          description: "OK"
+        "401":
+          description: "Access Denied"
+  /automatePurchaseOrder:
+    get:
+      operationId: "automatePurchaseOrder_GET_2"
+      parameters: []
+      security:
+      - _basicAuth: []
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/automatePurchaseOrder_GET_response"
+        "401":
+          description: "Access Denied"
+  /salesforceBulkDataLoader:
+    post:
+      operationId: "salesforceBulkDataLoader_POST_3"
+      parameters: []
+      security:
+      - _basicAuth: []
+      responses:
+        "200":
+          description: "OK"
+        "401":
+          description: "Access Denied"
+  /sftpV2:
+    post:
+      operationId: "sftpV2_POST_4"
+      parameters: []
+      security:
+      - _basicAuth: []
+      responses:
+        "200":
+          description: "OK"
+        "401":
+          description: "Access Denied"
+  /recievedInvoice:
+    post:
+      operationId: "recievedInvoice_POST_5"
+      parameters: []
+      security:
+      - _basicAuth: []
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/recievedInvoice_POST_response"
+        "401":
+          description: "Access Denied"
+  /complexFlow:
+    post:
+      operationId: "complexFlow_POST_6"
+      parameters:
+      - in: "body"
+        name: "TestDoc"
+        required: true
+        schema:
+          $ref: "#/definitions/TestDoc"
+      security:
+      - _basicAuth: []
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/complexFlow_POST_response"
+        "401":
+          description: "Access Denied"
+  /addInts:
+    get:
+      operationId: "addInts_GET_7"
+      parameters:
+      - name: "num1"
+        in: "query"
+        required: true
+        type: "string"
+      - name: "num2"
+        in: "query"
+        required: true
+        type: "string"
+      security:
+      - _basicAuth: []
+      responses:
+        "200":
+          description: "OK"
+          schema:
+            $ref: "#/definitions/addInts_GET_response"
+        "401":
+          description: "Access Denied"
+securityDefinitions:
+  _basicAuth:
+    type: "basic"
+definitions:
+  addInts_GET_response:
+    type: "object"
+    required:
+    - "Result"
+    properties:
+      Result:
+        type: "string"
+  SFFileDocumentOutput:
+    type: "object"
+    required:
+    - "result"
+    properties:
+      result:
+        type: "array"
+        items:
+          $ref: "#/definitions/result"
+  duplicateResult:
+    type: "object"
+    required:
+    - "allowSave"
+    - "duplicateRule"
+    - "duplicateRuleEntityType"
+    - "errorMessage"
+    properties:
+      allowSave:
+        type: "boolean"
+      duplicateRule:
+        type: "string"
+      duplicateRuleEntityType:
+        type: "string"
+      errorMessage:
+        type: "string"
+      matchResults:
+        type: "array"
+        items:
+          $ref: "#/definitions/matchResults"
+  record:
+    type: "object"
+    required:
+    - "Id"
+    - "type"
+    properties:
+      type:
+        type: "string"
+      fieldsToNull:
+        type: "array"
+        items:
+          type: "string"
+      Id:
+        type: "string"
+      name:
+        type: "array"
+        items:
+          type: "string"
+  tpa:
+    type: "object"
+    properties:
+      tpaID:
+        type: "string"
+        description: "tpaID"
+      senderID:
+        type: "string"
+        description: "senderID"
+      receiverID:
+        type: "string"
+        description: "receiverID"
+      agreementName:
+        type: "string"
+        description: "agreementName"
+      created:
+        type: "string"
+        description: "created"
+      lastModified:
+        type: "string"
+        description: "lastModified"
+      status:
+        type: "string"
+        description: "status"
+      templateID:
+        type: "string"
+        description: "templateID"
+      dataStatus:
+        type: "string"
+        description: "dataStatus"
+      tpaData:
+        $ref: "#/definitions/tpaData"
+      version:
+        type: "string"
+        description: "version"
+    description: "tpa"
+  matchRecords:
+    type: "object"
+    required:
+    - "matchConfidence"
+    - "record"
+    properties:
+      additionalInformation:
+        type: "array"
+        items:
+          $ref: "#/definitions/additionalInformation"
+      fieldDiffs:
+        type: "array"
+        items:
+          $ref: "#/definitions/fieldDiffs"
+      matchConfidence:
+        type: "number"
+        format: "double"
+      record:
+        $ref: "#/definitions/record"
+  errors:
+    type: "object"
+    required:
+    - "duplicateResult"
+    - "message"
+    - "statusCode"
+    properties:
+      fields:
+        type: "array"
+        items:
+          type: "string"
+      message:
+        type: "string"
+      statusCode:
+        type: "string"
+      duplicateResult:
+        $ref: "#/definitions/duplicateResult"
+  tpaData:
+    type: "object"
+    description: "tpaData"
+  matchResults:
+    type: "object"
+    required:
+    - "entityType"
+    - "matchEngine"
+    - "rule"
+    - "size"
+    - "success"
+    properties:
+      entityType:
+        type: "string"
+      matchEngine:
+        type: "string"
+      matchRecords:
+        type: "array"
+        items:
+          $ref: "#/definitions/matchRecords"
+      rule:
+        type: "string"
+      size:
+        type: "integer"
+        format: "int32"
+        minimum: -2147483648
+        maximum: 2147483647
+        exclusiveMinimum: false
+        exclusiveMaximum: false
+      success:
+        type: "boolean"
+  complexFlow_POST_response:
+    type: "object"
+    required:
+    - "CC_Result"
+    - "DateString"
+    - "ReferenceDocOutput"
+    - "RegexValue"
+    properties:
+      DateString:
+        type: "string"
+      RegexValue:
+        type: "string"
+      tpa:
+        $ref: "#/definitions/tpa"
+      CC_Result:
+        type: "string"
+      ReferenceDocOutput:
+        type: "string"
+  result:
+    type: "object"
+    required:
+    - "success"
+    properties:
+      id:
+        type: "string"
+      success:
+        type: "string"
+      errors:
+        type: "array"
+        items:
+          $ref: "#/definitions/errors"
+  TestDoc:
+    type: "object"
+    required:
+    - "Field1"
+    - "Field2"
+    properties:
+      Field1:
+        type: "string"
+      Field2:
+        type: "string"
+  additionalInformation:
+    type: "object"
+    required:
+    - "name"
+    - "value"
+    properties:
+      name:
+        type: "string"
+      value:
+        type: "string"
+  recievedInvoice_POST_response:
+    type: "object"
+    required:
+    - "Invoice Amount"
+    properties:
+      Invoice Amount:
+        type: "string"
+  fieldDiffs:
+    type: "object"
+    required:
+    - "difference"
+    - "name"
+    properties:
+      difference:
+        type: "string"
+      name:
+        type: "string"
+  automatePurchaseOrder_GET_response:
+    type: "object"
+    properties:
+      SFFileDocumentOutput:
+        $ref: "#/definitions/SFFileDocumentOutput"
